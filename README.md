@@ -1,32 +1,34 @@
 # Workout Management App
 
 React 19 (Vite) のフロントエンドと、Spring Boot 3.5 & PostgreSQL のバックエンドで作成した、トレーニング管理アプリケーションです。
-型安全な開発環境、拡張性を意識したドメインカプセル化、そして不要なDBクエリを徹底的に排除する実戦的なパフォーマンスチューニングをしました。
 
-## 🚀 特徴 (Features)
+## 特徴 (Features)
 
 ### フロントエンド (Frontend)
+
 - **シングルページアプリケーション (SPA)**:
-React Router 7 を採用した、堅牢でスケールしやすい画面遷移制御。
+  React Router 7 を採用した、堅牢でスケールしやすい画面遷移制御。
 
 - **インライン動的編集**:
-`targetId` ステートの制御により、一覧画面からダイレクトに表示モードと編集モードをシームレスに切り替え可能。
+  `targetId` ステートの制御により、一覧画面からダイレクトに表示モードと編集モードをシームレスに切り替え可能。
 
 ### バックエンド (Backend)
+
 - **包括的なグローバル例外ハンドリング**:
-`@RestControllerAdvice` を用いた一元的なエラー制御と、統一されたレスポンスフォーマット（`ErrorResponse`）の返却。
+  `@RestControllerAdvice` を用いた一元的なエラー制御と、統一されたレスポンスフォーマット（`ErrorResponse`）の返却。
 
 - **データカプセル化の徹底**:
-Java Record による不変（Immutable）な DTO を徹底し、エンティティ内部のメソッドへビジネスロジックをカプセル化（セッターによる散発的な更新を排除）。
+  Java Record による不変（Immutable）な DTO を徹底し、エンティティ内部のメソッドへビジネスロジックをカプセル化（セッターによる散発的な更新を排除）。
 
 - **柔軟なドメイン設計**:
-`Consumer<T>`（関数型インターフェース）を活用した、部分更新（PATCH的処理）に対応可能な共通フィールド更新テンプレートの実装。
+  `Consumer<T>`（関数型インターフェース）を活用した、部分更新（PATCH的処理）に対応可能な共通フィールド更新テンプレートの実装。
 
 ---
 
 ## 技術スタック (Tech Stack)
 
 ### フロントエンド
+
 - **Library:** React 19.2.0, React DOM 19.2.0
 - **Routing:** React Router 7.0.0
 - **Build Tool / Bundler:** Vite 7.2.4
@@ -34,6 +36,7 @@ Java Record による不変（Immutable）な DTO を徹底し、エンティテ
 - **Linter:** ESLint 9
 
 ### バックエンド
+
 - **Framework:** Spring Boot 3.5.14 (Java 17/21)
 - **Security:** Spring Security, Spring Boot Starter Validation
 - **Data Access:** Spring Data JPA (Hibernate)
@@ -46,7 +49,7 @@ Java Record による不変（Immutable）な DTO を徹底し、エンティテ
 
 プロジェクト全体は、フロントエンドとバックエンドが明確に分離されつつも、同一起点（Same-Origin）での連携やリバースプロキシを容易に行える見通しの良い構造になっています。
 
-```text
+````text
 .
 ├── frontend/                     # フロントエンド（Vite + React プロジェクト）
 │   ├── src/
@@ -82,7 +85,7 @@ Java Record による不変（Immutable）な DTO を徹底し、エンティテ
     └── pom.xml                   # Maven 依存関係
 
     設計・実装のこだわり (Design Highlights)
-1. 1クエリへの劇的なパフォーマンス最適化（リファクタリングの歴史）
+1. 1クエリへのパフォーマンス最適化（リファクタリングの歴史）
 データの削除処理において、当初は existsById(id) による存在確認（1クエリ）を行った後に deleteById(id)（JPA内部仕様でさらにセレクトが発生する場合があり、計2〜3クエリ）を呼ぶ冗長な設計でした。
 これを、カスタムJPQL/ネイティブクエリによる直接バルク削除（deleteDirectlyById）へリファクタリング。データベースが返す「影響を受けた行数（deletedCount）」を評価して 0 件の場合に例外を投げる設計に変更したことで、完全1クエリ化を達成。I/O往復のオーバーヘッドと、存在確認〜削除の間に発生し得るレースコンディションを根本から解決しています。
 
@@ -139,7 +142,7 @@ DELETE /api/workouts/{id} - ワークアウト記録の削除 (204 No Content)
 ```bash
 docker compose up --build   # 初回 or コード変更後
 docker compose up           # 2回目以降
-```
+````
 
 ブラウザで http://localhost:8080 にアクセス。
 

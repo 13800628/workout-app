@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import com.workout.exception.DomainException;
 
 public class UserDomainException extends DomainException {
-  
+
   private UserDomainException(String message, HttpStatus status) {
     super(message, status);
   }
@@ -14,6 +14,7 @@ public class UserDomainException extends DomainException {
     super(message, status, cause);
   }
 
+  // NOTFOUNDが２ヶ所あるのでまとめるか検討余地か
   public static UserDomainException notFound(String message) {
     return new UserDomainException(message, HttpStatus.NOT_FOUND);
   }
