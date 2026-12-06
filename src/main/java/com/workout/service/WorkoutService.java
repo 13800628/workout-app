@@ -44,18 +44,6 @@ public class WorkoutService {
     return workoutRepository.findByUserId(id);
   }
 
-  /*
-   * @Transactional(readOnly = true)
-   * public Workout getWorkoutById(Long exercisedId) {
-   * if (exercisedId == null) {
-   * throw new IllegalArgumentException("IDを指定してください");
-   * }
-   * return workoutRepository.findById(exercisedId)
-   * .orElseThrow(() -> WorkoutDomainException.notFound("Workoutが見つかりません: " +
-   * exercisedId));
-   * }
-   */
-
   @Transactional
   public void deleteWorkout(Long exercisedId, Long userId) {
     Workout workout = findOwnedWorkout(exercisedId, userId);

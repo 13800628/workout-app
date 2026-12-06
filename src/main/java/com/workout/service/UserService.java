@@ -31,6 +31,7 @@ public class UserService {
           request.age(),
           passwordEncoder.encode(request.password()));
       return userRepository.save(user);
+      // 主キーでの例外キャッチ
     } catch (DataIntegrityViolationException e) {
       throw UserDomainException.conflict("ユーザー名はすでに使用されています" + request.username());
     }
@@ -59,6 +60,9 @@ public class UserService {
 
   @Transactional
   public void deleteUser(Long id) {
+    if (id == null) {
+      throw new IllegalArgumentException("IDを指定してください");
+    }
     User user = userRepository.findById(id)
         .orElseThrow(() -> UserDomainException.notFound("ID: " + id + "は存在しません"));
     userRepository.delete(user);
