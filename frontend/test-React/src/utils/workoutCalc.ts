@@ -15,5 +15,6 @@ export function calcStats(workout: Workout): WorkoutStatus {
     (max, s) => Math.max(max, Math.round(s.weights * (1 + s.reps / 30))),
     0,
   );
+  // 別の重量での同じRM回数は幾つになるのかもあったらいいのか？(oneRM を元にして出力するが小数点まで含んでの適応範囲にするのかは未定か)
   return { totalVolume, oneRM };
 }

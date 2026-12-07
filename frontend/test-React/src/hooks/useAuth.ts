@@ -1,3 +1,5 @@
+// ここのファイルは注意深くみる必要性ありか
+
 const TOKEN_KEY = 'jwt_token';
 
 export function saveToken(token: string): void {

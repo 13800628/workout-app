@@ -12,6 +12,7 @@ export function WorkoutCalculator({ workouts }: WorkoutCalculatorProps) {
   const selected = workouts.find((w) => w.id === selectedId) ?? null;
   const stats = selected ? calcStats(selected) : null;
 
+  // 表示が少し小さかったり文字の線が薄かったりと見にくい面ありか
   return (
     <div className="result-section">
       <h3>計算セクション</h3>

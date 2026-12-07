@@ -10,7 +10,6 @@ type WorkoutItemProps = {
 };
 
 // 表示用のコンポーネント
-// 修正の余地ありか
 export function WorkoutItem({
   item,
   isEditing,
@@ -19,6 +18,7 @@ export function WorkoutItem({
   onDelete,
   isLoading,
 }: WorkoutItemProps) {
+  // ここの改善がないのかは調べる必要性(2回目)
   const formattedDate = new Date(item.createdAt).toLocaleDateString("ja-JP", {
     timeZone: "Asia/Tokyo",
     year: "numeric",
