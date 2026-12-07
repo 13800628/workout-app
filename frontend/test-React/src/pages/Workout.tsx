@@ -39,7 +39,6 @@ export default function Workout() {
 
   const [formData, setFormData] = useState<WorkoutFormData>(createEmptyForm);
 
-  // createWorkoutの実装ができているので、tsx側でcreateWorkoutを呼び出す処理を実装
   const handleNameChange = (value: string) => {
     setFormData((prev) => ({ ...prev, name: value }));
   };

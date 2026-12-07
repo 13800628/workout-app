@@ -19,7 +19,6 @@ import type { User } from "../hooks/useUserApi";
 import { formatUser } from "../utils/formatUser";
 
 // 子コンポーネント
-
 type ProfileFormProps = {
   username: string;
   age: string;
@@ -50,6 +49,7 @@ function ProfileForm({
   );
 }
 
+// ボタン操作一覧をまとめる
 type ProfileActionProps = {
   onUpdate: () => void;
   onDelete: () => void;
@@ -66,6 +66,7 @@ function ProfileActions({
   canGoToWorkout,
 }: ProfileActionProps) {
   return (
+    // isLoadingは処理が遅い際に動作していますよというのを明示するために追加した
     <div className="button-group">
       <button onClick={onUpdate} disabled={isLoading}>
         {isLoading ? "処理中..." : "更新"}
@@ -80,6 +81,7 @@ function ProfileActions({
   );
 }
 
+// パスワード系の操作は他の更新処理などとは別でまとめる
 type PasswordFormProps = {
   oldPassword: string;
   newPassword: string;
@@ -120,6 +122,7 @@ function PasswordForm({
   );
 }
 
+// 情報の更新各種をページごとで管理
 type SelectionProps = {
   page: number;
   onPrev: () => void;
@@ -151,7 +154,6 @@ function SectionPager({ page, onPrev, onNext }: SelectionProps) {
 }
 
 // メインコンポーネント
-
 function Home() {
   const [page, setPage] = useState(0);
   const [myId, setMyId] = useState<number | null>(null);
@@ -206,6 +208,7 @@ function Home() {
     try {
       const res = await deleteMe(navigate);
       if (res.ok) {
+        // <ログイン画面ではなくて登録画面がいいのか>
         navigate("/login");
       } else {
         setResult(res.message);

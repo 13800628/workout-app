@@ -18,7 +18,7 @@ export default function Register() {
       if (res.ok) {
         navigate("/login");
       } else {
-        setError(res.message);
+        setError("名前、年齢、パスワードを入力してください");
       }
     } finally {
       setIsLoading(false);
