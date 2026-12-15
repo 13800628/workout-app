@@ -81,6 +81,7 @@ public class UserService {
     userRepository.save(user);
   }
 
+  // 現状ここもどこにも使われていない
   @Transactional(readOnly = true)
   public User getUserByUsername(String username) {
     return userRepository.findByUsername(username)

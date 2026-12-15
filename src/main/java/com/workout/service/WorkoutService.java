@@ -39,6 +39,7 @@ public class WorkoutService {
     return workoutRepository.save(workout);
   }
 
+  // GET処理を細分化する必要性を考える(特定の項目だけ欲しいか)
   @Transactional(readOnly = true)
   public List<Workout> getAllWorkoutById(Long id) {
     return workoutRepository.findByUserId(id);

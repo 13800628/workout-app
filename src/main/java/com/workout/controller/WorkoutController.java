@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
 import com.workout.dto.workouts.WorkoutRequest;
 import com.workout.dto.workouts.WorkoutResponse;
 import com.workout.config.CustomUserDetails;
@@ -29,9 +28,8 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/workouts")
 public class WorkoutController {
 
-  private final WorkoutService workoutService; 
+  private final WorkoutService workoutService;
 
-  //コンストラクタインジェクションに変更
   public WorkoutController(WorkoutService workoutService) {
     this.workoutService = workoutService;
   }
@@ -44,35 +42,35 @@ public class WorkoutController {
   // Create - 作成
   @PostMapping
   public ResponseEntity<WorkoutResponse> createWorkout(
-    @Valid @RequestBody WorkoutRequest request,
-    Authentication auth) {
+      @Valid @RequestBody WorkoutRequest request,
+      Authentication auth) {
     Workout workout = workoutService.createWorkout(currentUserId(auth), request);
     return ResponseEntity.status(HttpStatus.CREATED).body(WorkoutResponse.from(workout));
   }
 
   @GetMapping("/me")
   public ResponseEntity<List<WorkoutResponse>> getMyWorkouts(
-    Authentication auth) {
+      Authentication auth) {
     List<WorkoutResponse> workouts = workoutService.getAllWorkoutById(currentUserId(auth))
-     .stream()
-     .map(WorkoutResponse::from)
-     .toList();
+        .stream()
+        .map(WorkoutResponse::from)
+        .toList();
     return ResponseEntity.ok(workouts);
   }
 
   @DeleteMapping("/{id}")
   public ResponseEntity<Void> deleteWorkout(
-    @PathVariable Long id,
-    Authentication auth) {
+      @PathVariable Long id,
+      Authentication auth) {
     workoutService.deleteWorkout(id, currentUserId(auth));
     return ResponseEntity.noContent().build();
   }
 
   @PutMapping("/{id}")
   public ResponseEntity<WorkoutResponse> updateDetails(
-    @PathVariable Long id,
-    @Valid @RequestBody UpdateWorkoutRequest request,
-    Authentication auth) {
+      @PathVariable Long id,
+      @Valid @RequestBody UpdateWorkoutRequest request,
+      Authentication auth) {
     Workout updated = workoutService.updateAllDetails(id, currentUserId(auth), request);
     return ResponseEntity.ok(WorkoutResponse.from(updated));
   }

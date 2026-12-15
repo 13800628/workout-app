@@ -19,11 +19,10 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
-  
+
   private final AuthenticationManager authenticationManager;
   private final JwtUtil jwtUtil;
 
@@ -34,14 +33,13 @@ public class AuthController {
 
   // 現状400で許容しているので今後エラーメッセージの詳細が欲しくなるのであれば401での修正を検討
   @PostMapping("/login")
-  public ResponseEntity<AuthResponse>login(@Valid @RequestBody AuthRequest request) {
+  public ResponseEntity<AuthResponse> login(@Valid @RequestBody AuthRequest request) {
     try {
+      // 名前とパスワードでトークン作成(セキュリティ的にはどうか)
       Authentication auth = authenticationManager.authenticate(
-        new UsernamePasswordAuthenticationToken(
-          request.username(),
-          request.password()
-        )
-      );
+          new UsernamePasswordAuthenticationToken(
+              request.username(),
+              request.password()));
       CustomUserDetails principal = (CustomUserDetails) auth.getPrincipal();
       String token = jwtUtil.generateToken(principal.getUserId());
       return ResponseEntity.ok(new AuthResponse(token));
@@ -49,5 +47,5 @@ public class AuthController {
       throw UserDomainException.invalid("ユーザー名またはパスワードが正しくありません");
     }
   }
-  
+
 }
